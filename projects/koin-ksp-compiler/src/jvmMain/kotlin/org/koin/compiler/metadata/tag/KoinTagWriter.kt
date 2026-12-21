@@ -301,7 +301,8 @@ class KoinTagWriter(
     }
 
     private fun processDefinitions(definitions: List<KoinMetaData.Definition>, module: KoinMetaData.Module) {
-        definitions.forEach { def ->
+        // Symbol discovery order follows the file system, so sort for a reproducible KoinMeta file.
+        definitions.sortedWith(compareBy({ it.label }, { it.packageName })).forEach { def ->
             processDefinitionAndBindings(def, module)
         }
     }
